@@ -1,0 +1,195 @@
+Program.cs
+  using System;
+
+namespace Module6
+{
+    internal class Program
+    {
+        static void Main(string[] args)
+        {
+            Musicalinstrument[] instruments = new Musicalinstrument[]
+            {
+                new Violin(),
+                new Trombone(),
+                new Ukulele(),
+                new Cello()
+            };
+
+            foreach (var instrument in instruments)
+            {
+                instrument.Sound();
+                instrument.Show();
+                instrument.Desc();
+                instrument.History();
+                Console.WriteLine();
+            }
+
+
+            
+        }
+    }
+}
+Cello.cs
+  using System;
+
+
+namespace Module6
+{
+    internal class Cello : Musicalinstrument
+    {
+        public Cello() : base(
+            "Cello ",
+            "A large string instrument played upright between the knees; rich low sound.",
+            "The cello evolved from earlier bowed bass instruments in 16th-century Italy.")
+        { }
+
+        public override void Sound()
+        {
+            Console.WriteLine("Sounds like: Vooom or it sound like hissing");
+        }
+
+        public override void Show()
+        {
+            Console.WriteLine("Name: " + Name);
+        }
+
+        public override void Desc()
+        {
+            Console.WriteLine("Description: " + Description);
+        }
+
+        public override void History()
+        {
+            Console.WriteLine("History: " + HistoryInfo);
+        }
+    }
+}
+Ukulele.cs
+  using System;
+
+namespace Module6
+{
+    internal class Ukulele : Musicalinstrument
+    {
+        public Ukulele() : base(
+            "Ukulele ",
+            "A small four-stringed instrument of the guitar family, with a bright and gentle sound.",
+            "The ukulele originated in Hawaii in the late 19th century, adapted from Portuguese instruments.")
+        { }
+
+        public override void Sound()
+        {
+            Console.WriteLine("Sounds like: Tling-ting-ting or it sounds like vibration");
+        }
+
+        public override void Show()
+        {
+            Console.WriteLine("Name: " + Name);
+        }
+
+        public override void Desc()
+        {
+            Console.WriteLine("Description: " + Description);
+        }
+
+        public override void History()
+        {
+            Console.WriteLine("History: " + HistoryInfo);
+        }
+    }
+}
+Trombone.cs
+  using System;
+
+
+namespace Module6
+{
+    internal class Trombone : Musicalinstrument
+    {
+        public Trombone() : base(
+            "Trombone ",
+            "A brass instrument with a telescoping slide that varies the length of the tube to change pitch.",
+            "The trombone appeared in the 15th century and was used in churches and courts.")
+        { }
+
+        public override void Sound()
+        {
+            Console.WriteLine("Sounds like: Paaah......Paaah or it make sound like air vibration with different tons");
+        }
+
+        public override void Show()
+        {
+            Console.WriteLine("Name: " + Name);
+        }
+
+        public override void Desc()
+        {
+            Console.WriteLine("Description: " + Description);
+        }
+
+        public override void History()
+        {
+            Console.WriteLine("History: " + HistoryInfo);
+        }
+    }
+}
+Violin.cs
+  using System;
+
+namespace Module6
+{
+    internal class Violin : Musicalinstrument
+    {
+        public Violin() : base(
+            "Violin ",
+            "A four-stringed bowed instrument used in many music styles.",
+            "The violin was developed in Italy in the early 16th century.")
+        { }
+
+        public override void Sound()
+        {
+            Console.WriteLine("Sounds like: Screeeech or it sounds like peeeee with different tones");
+        }
+
+        public override void Show()
+        {
+            Console.WriteLine("Name: " + Name);
+        }
+
+        public override void Desc()
+        {
+            Console.WriteLine("Description: " + Description);
+        }
+
+        public override void History()
+        {
+            Console.WriteLine("History: " + HistoryInfo);
+        }
+    }
+}
+Musicalinstrument.cs
+  using System;
+
+namespace Module6
+{
+    
+    internal abstract class Musicalinstrument
+    {
+        public string Name { get; set; }
+        public string Description { get; set; }
+        public string HistoryInfo { get; set; }
+
+        public Musicalinstrument(string name, string description, string history)
+        {
+            Name = name;
+            Description = description;
+            HistoryInfo = history;
+        }
+
+        
+        public abstract void Sound();    
+        public abstract void Show();     
+        public abstract void Desc();     
+        public abstract void History();  
+    }
+}
